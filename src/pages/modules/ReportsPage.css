@@ -1,0 +1,29 @@
+.reports-page {
+  --module-accent: #0f9f8c;
+}
+
+.reports-intro {
+  padding: 22px 24px;
+  border: 1px solid #dcefe9;
+  border-radius: 14px;
+  background: linear-gradient(110deg, #f0fdfa, #fff 70%);
+}
+
+.reports-intro span {
+  color: #0f9f8c;
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: 0.13em;
+}
+
+.reports-intro h2 {
+  margin: 8px 0 5px;
+  color: #25364e;
+  font-size: 18px;
+}
+
+.reports-intro p {
+  margin: 0;
+  color: #718096;
+  font-size: 12px;
+}

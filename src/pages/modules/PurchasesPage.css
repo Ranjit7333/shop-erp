@@ -1,0 +1,11 @@
+.purchases-page {
+  --module-accent: #7c3aed;
+}
+
+.purchases-page .module-data-panel {
+  border-top: 3px solid var(--module-accent);
+}
+
+.purchases-page .module-stat-card:nth-child(2) {
+  --module-accent: #d97706;
+}

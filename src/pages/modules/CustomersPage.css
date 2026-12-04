@@ -1,0 +1,11 @@
+.customers-page {
+  --module-accent: #0f9f8c;
+}
+
+.customers-page .module-stat-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.customers-page .module-data-panel {
+  border-top: 3px solid var(--module-accent);
+}

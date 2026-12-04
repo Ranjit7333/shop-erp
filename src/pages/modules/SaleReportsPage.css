@@ -1,0 +1,11 @@
+.sale-reports-page {
+  --module-accent: #2563eb;
+}
+
+.sale-reports-page .module-stat-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.sale-reports-page .module-data-panel {
+  border-top: 3px solid var(--module-accent);
+}

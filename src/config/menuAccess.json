@@ -1,0 +1,36 @@
+{
+  "menus": [
+    { "label": "Dashboard", "icon": "dashboard" },
+    {
+      "label": "Sales",
+      "icon": "sales",
+      "children": [
+        { "label": "Sale Bill" },
+        { "label": "Sale Return" }
+      ]
+    },
+    {
+      "label": "Purchases",
+      "icon": "purchases",
+      "children": [
+        { "label": "Purchase Bill" },
+        { "label": "Purchase Return" }
+      ]
+    },
+    { "label": "Customers", "icon": "customers" },
+    { "label": "Suppliers", "icon": "suppliers" },
+    {
+      "label": "Reports",
+      "icon": "reports",
+      "children": [
+        { "label": "Stock Report" },
+        { "label": "Sale Reports" },
+        { "label": "Purchase Report" }
+      ]
+    }
+  ],
+  "administratorUsernames": ["admin"],
+  "defaultUserMenus": ["Dashboard"],
+  "userDefaultPages": {},
+  "userMenus": {}
+}

@@ -1,0 +1,11 @@
+.purchase-report-page {
+  --module-accent: #7c3aed;
+}
+
+.purchase-report-page .module-stat-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.purchase-report-page .module-data-panel {
+  border-top: 3px solid var(--module-accent);
+}

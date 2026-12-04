@@ -1,0 +1,11 @@
+.purchase-return-page {
+  --module-accent: #d97706;
+}
+
+.purchase-return-page .module-data-panel {
+  border-top: 3px solid var(--module-accent);
+}
+
+.purchase-return-page .module-stat-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}

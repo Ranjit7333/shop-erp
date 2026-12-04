@@ -1,0 +1,13 @@
+.sales-page {
+  --module-accent: #2563eb;
+}
+
+.sales-page .module-stat-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 760px) {
+  .sales-page .module-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

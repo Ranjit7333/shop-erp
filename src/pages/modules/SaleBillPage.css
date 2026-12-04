@@ -1,0 +1,735 @@
+.sale-bill-page {
+  --sale-bill-accent: #2563eb;
+  color: #334155;
+}
+
+.sale-bill-tabs {
+  display: flex;
+  gap: 2px;
+  border-bottom: 1px solid #dce4ed;
+}
+
+.sale-bill-tabs button {
+  min-width: 104px;
+  padding: 11px 18px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: #64748b;
+  background: transparent;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sale-bill-tabs button:hover {
+  color: var(--sale-bill-accent);
+  background: #f8faff;
+}
+
+.sale-bill-tabs button.is-active {
+  border-bottom-color: var(--sale-bill-accent);
+  color: var(--sale-bill-accent);
+}
+
+.sale-bill-tabs button:focus-visible,
+.sale-bill-browse button:focus-visible {
+  outline: 2px solid #60a5fa;
+  outline-offset: 2px;
+}
+
+.sale-bill-tab-panel {
+  min-width: 0;
+  padding-top: 16px;
+}
+
+.sale-bill-browse {
+  display: grid;
+  gap: 14px;
+}
+
+.sale-bill-browse-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 14px 22px;
+}
+
+.sale-bill-date-range {
+  min-width: min(100%, 300px);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.sale-bill-date-range legend,
+.sale-bill-browse-customer > span {
+  margin-bottom: 5px;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.sale-bill-date-range > div {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.sale-bill-date-range input,
+.sale-bill-table-search input {
+  min-height: 38px;
+  padding: 6px 10px;
+  border: 1px solid #d5dee7;
+  border-radius: 4px;
+  color: #3d4d5e;
+  background: #fff;
+  font: inherit;
+  font-size: 13px;
+}
+
+.sale-bill-date-range label,
+.sale-bill-browse-customer {
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.sale-bill-date-range label {
+  flex: 1;
+}
+
+.sale-bill-date-range input {
+  width: 100%;
+}
+
+.sale-bill-browse-customer {
+  width: min(256px, 100%);
+}
+
+.sale-bill-browse-search,
+.sale-bill-clear-button {
+  min-height: 38px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 6px;
+  color: #fff;
+  background: var(--sale-bill-accent);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sale-bill-browse-search:hover,
+.sale-bill-clear-button:hover {
+  background: #1d4ed8;
+}
+
+.sale-bill-browse-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 10px;
+  background: #f1f5f9;
+}
+
+.sale-bill-clear-button {
+  min-height: 34px;
+}
+
+.sale-bill-table-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.sale-bill-table-search input {
+  width: 220px;
+}
+
+.sale-bill-table.sale-bill-browse-table {
+  min-width: 1450px;
+}
+
+.sale-bill-table.sale-bill-browse-table th {
+  padding: 11px 9px;
+  border-color: #2563eb;
+  color: #fff;
+  background: var(--sale-bill-accent);
+  letter-spacing: 0.06em;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.sale-bill-browse-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 8px 8px;
+  border-bottom: 1px solid #e6ebf2;
+  color: #718096;
+  font-size: 12px;
+}
+
+.sale-bill-pagination {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.sale-bill-pagination .sale-bill-searchable-select {
+  width: 76px;
+}
+
+.sale-bill-pagination .sale-bill-searchable-select > input {
+  min-height: 32px;
+  padding-block: 4px;
+}
+
+.sale-bill-pagination .sale-bill-searchable-select-toggle {
+  width: 22px;
+  height: 30px;
+}
+
+.sale-bill-pagination button {
+  width: 30px;
+  height: 30px;
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  color: #64748b;
+  background: #f8fafc;
+}
+
+.sale-bill-pagination button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.sale-bill-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.sale-bill-form {
+  display: grid;
+  gap: 12px;
+}
+
+.sale-bill-primary-grid,
+.sale-bill-address-grid,
+.sale-bill-product-fields {
+  display: grid;
+  align-items: end;
+  gap: 9px;
+}
+
+.sale-bill-primary-grid {
+  grid-template-columns: 0.9fr 1fr 1.2fr 0.9fr;
+}
+
+.sale-bill-address-grid {
+  grid-template-columns: 1.2fr 1fr;
+}
+
+.sale-bill-product-fields {
+  grid-template-columns: minmax(160px, 1.4fr) minmax(85px, 0.7fr) minmax(100px, 0.8fr) minmax(130px, 1fr) minmax(130px, 1fr) auto;
+  margin-bottom: 10px;
+}
+
+.sale-bill-field {
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.sale-bill-field > label > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sale-bill-field > label > span b {
+  color: #dc2626;
+}
+
+.sale-bill-field input,
+.sale-bill-field select {
+  width: 100%;
+  min-width: 0;
+  min-height: 38px;
+  padding: 6px 10px;
+  border: 1px solid #d5dee7;
+  border-radius: 3px;
+  color: #3d4d5e;
+  background: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.sale-bill-field input::placeholder,
+.sale-bill-field select:invalid {
+  color: #99a6b3;
+}
+
+.sale-bill-field input:focus,
+.sale-bill-field select:focus {
+  border-color: var(--sale-bill-accent);
+  outline: 2px solid rgba(37, 99, 235, 0.14);
+}
+
+.sale-bill-field input[readonly] {
+  color: #64748b;
+  background: #f1f5f9;
+  cursor: not-allowed;
+}
+
+.sale-bill-searchable-select {
+  position: relative;
+  min-width: 0;
+  width: 100%;
+}
+
+.sale-bill-searchable-select > input {
+  width: 100%;
+  min-width: 0;
+  min-height: 38px;
+  padding: 6px 34px 6px 10px;
+  border: 1px solid #d5dee7;
+  border-radius: 4px;
+  color: #3d4d5e;
+  background: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.sale-bill-searchable-select-toggle {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  width: 30px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 0 3px 3px 0;
+  color: #64748b;
+  background: transparent;
+  cursor: pointer;
+}
+
+.sale-bill-searchable-select-toggle span {
+  width: 7px;
+  height: 7px;
+  margin-top: -3px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.sale-bill-searchable-options {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 3px);
+  right: 0;
+  left: 0;
+  max-height: 220px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 4px;
+  border: 1px solid #d5dee7;
+  border-radius: 5px;
+  background: #fff;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+  list-style: none;
+}
+
+.sale-bill-searchable-options li {
+  padding: 9px 11px;
+  border-radius: 3px;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.sale-bill-searchable-options li.is-active,
+.sale-bill-searchable-options li:hover {
+  color: var(--sale-bill-accent);
+  background: #eff6ff;
+}
+
+.sale-bill-searchable-options .sale-bill-no-options {
+  color: #718096;
+  cursor: default;
+}
+
+.sale-bill-section {
+  min-width: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.sale-bill-section-title {
+  margin: 0;
+  padding: 0 0 8px;
+  border-bottom: 1px solid #e6ebf2;
+  color: #25364e;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.sale-bill-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.sale-bill-table {
+  min-width: 1350px;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.sale-bill-table th {
+  padding: 12px 10px;
+  border-block: 1px solid #1d4ed8;
+  color: #fff;
+  background: var(--sale-bill-accent);
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-align: center;
+  white-space: normal;
+}
+
+.sale-bill-table td {
+  padding: 13px 10px;
+  border-bottom: 1px solid #f0f3f7;
+  color: #536273;
+  font-size: 12px;
+}
+
+.sale-bill-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.sale-bill-table .sale-bill-empty-row {
+  height: 36px;
+  color: #8a98a8;
+  text-align: center;
+}
+
+.sale-bill-add-button,
+.sale-bill-save-button {
+  min-height: 38px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 7px;
+  color: #fff;
+  background: var(--sale-bill-accent);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sale-bill-add-button:hover,
+.sale-bill-save-button:hover {
+  background: #1d4ed8;
+}
+
+.sale-bill-delete-item {
+  width: 32px;
+  height: 32px;
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid #fecaca;
+  border-radius: 6px;
+  color: #dc2626;
+  background: #fff;
+  cursor: pointer;
+}
+
+.sale-bill-delete-item:hover {
+  background: #fef2f2;
+}
+
+.sale-bill-delete-item svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+}
+
+.sale-bill-tax-note {
+  margin: -2px 0 0;
+  color: #718096;
+  font-size: 12px;
+}
+
+.sale-bill-totals {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px 18px;
+  padding: 12px 4px 4px;
+}
+
+.sale-bill-total-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: #526176;
+  font-size: 12px;
+}
+
+.sale-bill-total-line strong {
+  color: #334155;
+  font-weight: 650;
+}
+
+.sale-bill-form-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-top: 8px;
+  border-top: 1px solid #dce3e9;
+}
+
+.sale-bill-form-footer p {
+  margin: 0 auto 0 0;
+  color: #a44c37;
+  font-size: 12px;
+}
+
+.sale-bill-save-button {
+  min-width: 78px;
+}
+
+.sale-bill-form button:focus-visible,
+.sale-bill-batch-dialog button:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+
+.sale-bill-dialog-backdrop {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(15, 23, 42, 0.48);
+}
+
+.sale-bill-batch-dialog {
+  width: min(460px, 100%);
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  padding: 20px;
+  border: 1px solid #e6ebf2;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 20px 55px rgba(15, 23, 42, 0.2);
+}
+
+.sale-bill-batch-dialog-header,
+.sale-bill-batch-dialog-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sale-bill-batch-dialog-header {
+  margin-bottom: 18px;
+}
+
+.sale-bill-batch-dialog-header h2 {
+  margin: 0;
+  color: #25364e;
+  font-size: 16px;
+}
+
+.sale-bill-batch-dialog-header p {
+  margin: 5px 0 0;
+  color: #718096;
+  font-size: 13px;
+}
+
+.sale-bill-dialog-close {
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 6px;
+  color: #64748b;
+  background: #f1f5f9;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.sale-bill-batch-list {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 18px;
+  padding: 0;
+  border: 0;
+}
+
+.sale-bill-batch-list legend {
+  margin-bottom: 8px;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.sale-bill-batch-list label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 12px;
+  border: 1px solid #dce4ed;
+  border-radius: 7px;
+  color: #334155;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.sale-bill-batch-list label.is-selected {
+  border-color: var(--sale-bill-accent);
+  background: #eff6ff;
+}
+
+.sale-bill-batch-list input {
+  accent-color: var(--sale-bill-accent);
+}
+
+.sale-bill-batch-dialog-footer {
+  justify-content: flex-end;
+  padding-top: 14px;
+  border-top: 1px solid #e6ebf2;
+}
+
+.sale-bill-dialog-cancel,
+.sale-bill-dialog-confirm {
+  min-height: 38px;
+  padding: 0 14px;
+  border: 1px solid #d5dee7;
+  border-radius: 6px;
+  color: #475569;
+  background: #fff;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sale-bill-dialog-confirm {
+  border-color: var(--sale-bill-accent);
+  color: #fff;
+  background: var(--sale-bill-accent);
+}
+
+.sale-bill-dialog-confirm:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+.sale-bill-dialog-confirm:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+@media (max-width: 1080px) {
+  .sale-bill-primary-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .sale-bill-product-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .sale-bill-browse-filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sale-bill-date-range {
+    grid-column: 1 / -1;
+  }
+
+  .sale-bill-browse-customer {
+    width: 100%;
+  }
+
+  .sale-bill-browse-search {
+    justify-self: start;
+  }
+
+  .sale-bill-table-search {
+    flex: 1;
+  }
+
+  .sale-bill-table-search input {
+    width: 100%;
+  }
+
+  .sale-bill-primary-grid,
+  .sale-bill-address-grid,
+  .sale-bill-product-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sale-bill-totals {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 440px) {
+  .sale-bill-browse-toolbar {
+    align-items: stretch;
+    flex-direction: column-reverse;
+  }
+
+  .sale-bill-table-search {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .sale-bill-browse-footer,
+  .sale-bill-pagination {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .sale-bill-primary-grid,
+  .sale-bill-address-grid,
+  .sale-bill-product-fields,
+  .sale-bill-totals {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

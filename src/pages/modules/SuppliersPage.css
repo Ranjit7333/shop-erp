@@ -1,0 +1,11 @@
+.suppliers-page {
+  --module-accent: #7c3aed;
+}
+
+.suppliers-page .module-data-panel {
+  border-top: 3px solid var(--module-accent);
+}
+
+.suppliers-page .module-stat-card:nth-child(3) {
+  --module-accent: #d97706;
+}

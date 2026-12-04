@@ -1,0 +1,11 @@
+.stock-report-page {
+  --module-accent: #d97706;
+}
+
+.stock-report-page .module-stat-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.stock-report-page .module-data-panel {
+  border-top: 3px solid var(--module-accent);
+}
