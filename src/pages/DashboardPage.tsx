@@ -408,14 +408,6 @@ function DashboardPage({ username, defaultPage, onSignOut }: DashboardPageProps)
         </header>
 
         <main className="erp-page-content">
-          <div className="erp-page-title">
-            <div>
-              <span>SHOP ERP</span>
-              <h1>{activePage || 'No access'}</h1>
-              <p>{activePage === 'Dashboard' ? 'A clear view of your store operations.' : activePage ? `${activePage} workspace` : 'Ask an administrator to grant access to a menu.'}</p>
-            </div>
-          </div>
-
           <Routes>
             {pageRoutes.map((route) => {
               const PageComponent = MODULE_PAGES[route.label]

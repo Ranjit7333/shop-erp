@@ -14,6 +14,14 @@ function roundCurrency(value: number) {
   return Math.round((value + Number.EPSILON) * 100) / 100
 }
 
+function hasInvalidPrecision(value: string, decimalPlaces: number) {
+  const match = /^(?:\d+(?:\.(\d*))?|\.(\d+))$/.exec(value)
+  if (!match) return true
+
+  const fraction = match[1] ?? match[2] ?? ''
+  return decimalPlaces === 0 ? value.includes('.') : fraction.length > decimalPlaces
+}
+
 function formatCurrency(value: number) {
   return `₹${value.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
 }
@@ -201,6 +209,7 @@ interface SaleBillFieldProps {
   defaultValue?: string
   readOnly?: boolean
   value?: string
+  decimalPlaces?: number
   onValueChange?: (value: string) => void
 }
 
@@ -213,6 +222,7 @@ function SaleBillField({
   defaultValue,
   readOnly = false,
   value,
+  decimalPlaces,
   onValueChange,
 }: SaleBillFieldProps) {
   const fieldId = `sale-bill-${label.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`
@@ -244,11 +254,19 @@ function SaleBillField({
           placeholder={placeholder}
           required={required}
           readOnly={readOnly}
-          step={type === 'number' ? 'any' : undefined}
+          step={decimalPlaces === undefined ? (type === 'number' ? 'any' : undefined) : decimalPlaces === 0 ? '1' : '0.01'}
           value={value ?? fieldValue}
           onChange={(event) => {
             setFieldValue(event.currentTarget.value)
             onValueChange?.(event.currentTarget.value)
+          }}
+          onBlur={(event) => {
+            const inputValue = event.currentTarget.value
+            if (decimalPlaces === undefined || !inputValue || hasInvalidPrecision(inputValue, decimalPlaces)) return
+
+            const formattedValue = Number(inputValue).toFixed(decimalPlaces)
+            setFieldValue(formattedValue)
+            onValueChange?.(formattedValue)
           }}
         />
       )}
@@ -465,8 +483,16 @@ function SaleBillPage() {
       setSaveMessage('Enter a quantity greater than zero.')
       return
     }
+    if (!Number.isInteger(parsedQuantity) || hasInvalidPrecision(quantity, 0)) {
+      setSaveMessage('Quantity must be a whole number.')
+      return
+    }
     if (rate === '' || !Number.isFinite(parsedRate) || parsedRate < 0) {
       setSaveMessage('Enter a valid rate.')
+      return
+    }
+    if (hasInvalidPrecision(rate, 2)) {
+      setSaveMessage('Rate can have up to 2 decimal places.')
       return
     }
 
@@ -476,6 +502,10 @@ function SaleBillPage() {
     if (discountType) {
       if (discountValue === '' || !Number.isFinite(parsedDiscount) || parsedDiscount < 0) {
         setSaveMessage('Enter a valid discount value.')
+        return
+      }
+      if (hasInvalidPrecision(discountValue, 2)) {
+        setSaveMessage('Discount can have up to 2 decimal places.')
         return
       }
       if (discountType === '%' && parsedDiscount > 100) {
@@ -591,6 +621,7 @@ function SaleBillPage() {
               <SaleBillField label="Bill No" placeholder="Auto-generated" readOnly />
               <SaleBillField label="Customer" placeholder="Select customer" options={['Olivia Martin', 'Noah Williams', 'Ava Johnson']} required />
               <SaleBillField label="Bill Type" placeholder="Select bill type" options={['Taxable', 'Non-Taxable']} required />
+              <SaleBillField label="Bill Mode" placeholder="Select bill mode" options={['Cash', 'UPI', 'Card']} required />
             </div>
 
             <SaleBillSection title="Billing details">
@@ -609,8 +640,8 @@ function SaleBillPage() {
                   value={product}
                   onValueChange={setProduct}
                 />
-                <SaleBillField label="Qty" type="number" placeholder="0.000" value={quantity} onValueChange={setQuantity} />
-                <SaleBillField label="Rate" type="number" placeholder="0.00" value={rate} onValueChange={setRate} />
+                <SaleBillField label="Qty" type="number" placeholder="0" decimalPlaces={0} value={quantity} onValueChange={setQuantity} />
+                <SaleBillField label="Rate" type="number" placeholder="0.00" decimalPlaces={2} value={rate} onValueChange={setRate} />
                 <SaleBillField
                   label="Discount Type"
                   placeholder="Select discount type"
@@ -626,7 +657,8 @@ function SaleBillPage() {
                     key={`discount-${discountType}`}
                     label={discountType === '%' ? 'Discount (%)' : 'Discount Amount'}
                     type="number"
-                    placeholder={discountType === '%' ? 'Enter percentage' : 'Enter amount'}
+                    placeholder="0.00"
+                    decimalPlaces={2}
                     value={discountValue}
                     onValueChange={setDiscountValue}
                   />
@@ -650,7 +682,7 @@ function SaleBillPage() {
                         <td>{index + 1}</td>
                         <td>{item.product}</td>
                         <td>{item.batch}</td>
-                        <td>{item.quantity.toLocaleString('en-IN', { maximumFractionDigits: 3 })}</td>
+                        <td>{item.quantity.toLocaleString('en-IN', { maximumFractionDigits: 0 })}</td>
                         <td>{formatCurrency(item.rate)}</td>
                         <td>{formatCurrency(item.amount)}</td>
                         <td>{formatCurrency(item.discountAmount)}</td>
@@ -691,8 +723,8 @@ function SaleBillPage() {
                   ['D) CGST Amount', formatCurrency(itemTotals.cgst)],
                   ['E) SGST Amount', formatCurrency(itemTotals.sgst)],
                   ['F) IGST Amount', formatCurrency(itemTotals.igst)],
-                  ['Net Amount', formatCurrency(itemTotals.totalAmount)],
                   ['Round Off', '₹0.00'],
+                  ['Net Amount', formatCurrency(itemTotals.totalAmount)],
                 ].map(([label, amount]) => (
                   <div className="sale-bill-total-line" key={label}>
                     <span>{label}</span>
