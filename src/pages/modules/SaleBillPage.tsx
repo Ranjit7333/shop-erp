@@ -407,7 +407,6 @@ function SaleBillBrowse() {
       <div className="sale-bill-browse-toolbar">
         <button type="button" className="sale-bill-clear-button" onClick={clearFilters}>Clear</button>
         <label className="sale-bill-table-search">
-          <span>Search table</span>
           <input value={searchText} onChange={(event) => setSearchText(event.currentTarget.value)} placeholder="Search" />
         </label>
       </div>

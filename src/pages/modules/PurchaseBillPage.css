@@ -1,22 +1,543 @@
 .purchase-bill-page {
-  --module-accent: #7c3aed;
+  --purchase-bill-accent: #2563eb;
+  gap: 12px;
+  color: #334155;
 }
 
-.purchase-bill-page .module-form-card {
-  border-top: 3px solid var(--module-accent);
-}
-
-.purchase-bill-note {
-  display: grid;
-  gap: 5px;
-  padding: 18px 20px;
-  border: 1px dashed #cbd6e5;
+.purchase-bill-panel {
+  min-width: 0;
+  padding: 0 16px 16px;
+  border: 1px solid #e6ebf2;
   border-radius: 12px;
-  color: #526176;
-  background: #f9fbfe;
+  background: #fff;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.025);
+}
+
+.purchase-bill-tabs {
+  display: flex;
+  gap: 2px;
+  border-bottom: 1px solid #dce4ed;
+}
+
+.purchase-bill-tabs button {
+  min-width: 92px;
+  padding: 11px 16px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: #64748b;
+  background: transparent;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.purchase-bill-tabs button:hover {
+  color: var(--purchase-bill-accent);
+  background: #f8faff;
+}
+
+.purchase-bill-tabs button.is-active {
+  border-bottom-color: var(--purchase-bill-accent);
+  color: var(--purchase-bill-accent);
+}
+
+.purchase-bill-tabs button:focus-visible,
+.purchase-bill-page button:focus-visible {
+  outline: 2px solid #60a5fa;
+  outline-offset: 2px;
+}
+
+.purchase-bill-tab-panel {
+  min-width: 0;
+  padding-top: 16px;
+}
+
+.purchase-bill-browse,
+.purchase-bill-form {
+  display: grid;
+  gap: 14px;
+}
+
+.purchase-bill-browse-filters {
+  display: grid;
+  grid-template-columns: minmax(260px, 1.3fr) minmax(180px, 0.8fr) auto;
+  align-items: end;
+  gap: 12px;
+}
+
+.purchase-bill-date-range {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.purchase-bill-date-range legend {
+  margin-bottom: 5px;
+  color: #334155;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.purchase-bill-date-range > div {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.purchase-bill-date-range label {
+  min-width: 0;
+  flex: 1;
+}
+
+.purchase-bill-date-range input {
+  width: 100%;
+  min-width: 0;
+  min-height: 36px;
+  padding: 6px 8px;
+  border: 1px solid #d5dee7;
+  border-radius: 4px;
+  color: #3d4d5e;
+  background: #fff;
+  font: inherit;
   font-size: 11px;
 }
 
-.purchase-bill-note span {
-  color: #91a0b3;
+.purchase-bill-date-range input:focus {
+  border-color: var(--purchase-bill-accent);
+  outline: 2px solid rgba(51, 143, 189, 0.14);
+}
+
+.purchase-bill-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.purchase-bill-field {
+  min-width: 0;
+  display: grid;
+  gap: 5px;
+  color: #334155;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.purchase-bill-field > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.purchase-bill-field input,
+.purchase-bill-field select {
+  width: 100%;
+  min-width: 0;
+  min-height: 36px;
+  padding: 7px 9px;
+  border: 1px solid #d5dee7;
+  border-radius: 4px;
+  color: #3d4d5e;
+  background: #fff;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.purchase-bill-field input::placeholder,
+.purchase-bill-field select:has(option:first-child:checked) {
+  color: #99a6b3;
+}
+
+.purchase-bill-field input:focus,
+.purchase-bill-field select:focus,
+.purchase-bill-table-search input:focus {
+  border-color: var(--purchase-bill-accent);
+  outline: 2px solid rgba(37, 99, 235, 0.14);
+}
+
+.purchase-bill-field input[readonly] {
+  color: #64748b;
+  background: #f1f5f9;
+}
+
+.purchase-bill-field input:disabled,
+.purchase-bill-field select:disabled {
+  color: #64748b;
+  background: #f1f5f9;
+  cursor: not-allowed;
+}
+
+.purchase-bill-copy-checkbox {
+  width: fit-content;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #526176;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.purchase-bill-copy-checkbox input {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  accent-color: var(--purchase-bill-accent);
+  cursor: pointer;
+}
+
+.purchase-bill-field input[type='file'] {
+  padding: 5px;
+  font-size: 11px;
+}
+
+.purchase-bill-button {
+  min-height: 36px;
+  padding: 0 15px;
+  border: 0;
+  border-radius: 5px;
+  color: #fff;
+  background: var(--purchase-bill-accent);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.purchase-bill-button:hover {
+  background: #1d4ed8;
+}
+
+.purchase-bill-browse-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 9px 10px;
+  background: #f1f5f9;
+}
+
+.purchase-bill-table-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #64748b;
+  font-size: 11px;
+}
+
+.purchase-bill-table-search input {
+  width: 220px;
+  min-height: 34px;
+  padding: 6px 9px;
+  border: 1px solid #d5dee7;
+  border-radius: 4px;
+  color: #3d4d5e;
+  background: #fff;
+  font: inherit;
+  font-size: 12px;
+}
+
+.purchase-bill-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.purchase-bill-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.purchase-bill-table th {
+  padding: 10px 9px;
+  border-block: 1px solid var(--purchase-bill-accent);
+  color: #fff;
+  background: var(--purchase-bill-accent);
+  font-size: 10px;
+  font-weight: 650;
+  text-align: left;
+}
+
+.purchase-bill-table td {
+  padding: 10px 9px;
+  border-bottom: 1px solid #edf1f6;
+  color: #536273;
+  font-size: 11px;
+}
+
+.purchase-bill-table .purchase-bill-empty-row {
+  height: 40px;
+  color: #8a98a8;
+  text-align: center;
+}
+
+.purchase-bill-browse-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 8px 8px;
+  border-bottom: 1px solid #e6ebf2;
+  color: #718096;
+  font-size: 11px;
+}
+
+.purchase-bill-browse-footer > div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.purchase-bill-browse-footer button,
+.purchase-bill-browse-footer select {
+  min-width: 30px;
+  height: 30px;
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  color: #64748b;
+  background: #f8fafc;
+}
+
+.purchase-bill-browse-footer button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.purchase-bill-document-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+  gap: 10px;
+}
+
+.purchase-bill-address-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.purchase-bill-section {
+  min-width: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.purchase-bill-section-title {
+  margin: 0;
+  padding: 8px 10px;
+  border-left: 3px solid var(--purchase-bill-accent);
+  color: #25364e;
+  background: #f1f5f9;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.purchase-bill-three-grid,
+.purchase-bill-two-grid,
+.purchase-bill-product-grid {
+  display: grid;
+  align-items: end;
+  gap: 9px;
+}
+
+.purchase-bill-three-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.purchase-bill-two-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.purchase-bill-product-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.purchase-bill-product-grid.purchase-bill-product-identifiers {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.purchase-bill-product-grid.purchase-bill-product-actions {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.purchase-bill-product-actions .purchase-bill-add-button {
+  grid-column: 3;
+}
+
+.purchase-bill-product-grid-bottom {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.purchase-bill-product-grid-bottom .purchase-bill-field:nth-child(5),
+.purchase-bill-product-grid-bottom .purchase-bill-field:nth-child(6),
+.purchase-bill-product-grid-bottom .purchase-bill-field:nth-child(7),
+.purchase-bill-product-grid-bottom .purchase-bill-field:nth-child(8) {
+  grid-row: 2;
+}
+
+.purchase-bill-add-button {
+  justify-self: end;
+  min-width: 110px;
+}
+
+.purchase-bill-items-table {
+  min-width: 1250px;
+}
+
+.purchase-bill-items-table th {
+  white-space: normal;
+  text-align: center;
+}
+
+.purchase-bill-items-table td {
+  text-align: center;
+}
+
+.purchase-bill-items-table tfoot td {
+  border-top: 1px solid #dce4ed;
+  color: #25364e;
+  font-weight: 650;
+}
+
+.purchase-bill-remove-button {
+  width: 26px;
+  height: 26px;
+  border: 1px solid #fecaca;
+  border-radius: 4px;
+  color: #dc2626;
+  background: #fff;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.purchase-bill-remove-button:hover {
+  background: #fef2f2;
+}
+
+.purchase-bill-totals {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px 18px;
+  padding: 12px 4px 4px;
+  border-top: 1px solid #dce4ed;
+}
+
+.purchase-bill-total-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: #526176;
+  font-size: 11px;
+}
+
+.purchase-bill-total-line strong {
+  color: #334155;
+  font-weight: 650;
+}
+
+.purchase-bill-form-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-top: 8px;
+  border-top: 1px solid #dce3e9;
+}
+
+.purchase-bill-form-footer p {
+  margin: 0 auto 0 0;
+  color: #a44c37;
+  font-size: 11px;
+}
+
+.purchase-bill-form-footer .purchase-bill-button {
+  min-width: 78px;
+}
+
+@media (max-width: 700px) {
+  .purchase-bill-panel {
+    padding-inline: 12px;
+  }
+
+  .purchase-bill-browse-filters,
+  .purchase-bill-document-grid,
+  .purchase-bill-address-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .purchase-bill-date-range {
+    grid-column: 1 / -1;
+  }
+
+  .purchase-bill-browse-filters .purchase-bill-button {
+    justify-self: start;
+  }
+
+  .purchase-bill-three-grid,
+  .purchase-bill-product-grid,
+  .purchase-bill-product-grid-bottom {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .purchase-bill-product-grid.purchase-bill-product-identifiers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .purchase-bill-product-grid-bottom .purchase-bill-field:nth-child(n) {
+    grid-row: auto;
+  }
+
+  .purchase-bill-totals {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 460px) {
+  .purchase-bill-browse-filters,
+  .purchase-bill-document-grid,
+  .purchase-bill-address-columns,
+  .purchase-bill-two-grid,
+  .purchase-bill-three-grid,
+  .purchase-bill-product-grid,
+  .purchase-bill-product-grid-bottom,
+  .purchase-bill-totals {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .purchase-bill-date-range {
+    grid-column: auto;
+  }
+
+  .purchase-bill-product-grid.purchase-bill-product-identifiers,
+  .purchase-bill-product-grid.purchase-bill-product-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .purchase-bill-product-actions .purchase-bill-add-button {
+    grid-column: 1;
+  }
+
+  .purchase-bill-browse-toolbar,
+  .purchase-bill-browse-footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .purchase-bill-table-search {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .purchase-bill-table-search input {
+    width: 100%;
+  }
 }
